@@ -1,0 +1,24 @@
+/* src/style.css */
+@import "tailwindcss";
+
+@theme {
+  /* Define your semantic color palette here */
+  --color-brand-primary: #3b82f6;
+  /* A nice blue */
+  --color-brand-hover: #2563eb;
+
+  /* Kanban specific structural colors */
+  --color-board-bg: #f3f4f6;
+  /* Light gray for the whole screen */
+  --color-column-bg: #e5e7eb;
+  /* Slightly darker gray for columns */
+  --color-card-bg: #ffffff;
+  /* White for the task cards */
+}
+
+/* Optional: Set a global baseline */
+@layer base {
+  body {
+    @apply bg-board-bg text-gray-900 antialiased;
+  }
+}

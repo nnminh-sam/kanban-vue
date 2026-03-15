@@ -1,12 +1,9 @@
 import { defineStore } from "pinia";
-import { ref, watch } from "vue";
+import { ref } from "vue";
 import type { Column, Task } from "../types";
 
 export const useBoardStore = defineStore('board', () => {
-    const savedColumns = localStorage.getItem('kanban-columns');
-    const savedTasks = localStorage.getItem('kanban-tasks');
-
-    const columns = ref<Column[]>(savedColumns ? JSON.parse(savedColumns) : [
+    const columns = ref<Column[]>([
         {
             id: 'col-1', title: 'To do', type: 'todo', tasks: [
                 {
@@ -33,7 +30,7 @@ export const useBoardStore = defineStore('board', () => {
         },
     ]);
 
-    const tasks = ref<Task[]>(savedTasks ? JSON.parse(savedTasks) :[
+    const tasks = ref<Task[]>([
     {
       id: 'task-1',
       title: 'Setup Vite and Vue 3',
@@ -50,14 +47,6 @@ export const useBoardStore = defineStore('board', () => {
       description: 'Create the boardStore with normalized columns and tasks arrays.',
     }
   ])
-
-  watch(columns, (newColumns) => {
-    localStorage.setItem('kanban-columns', JSON.stringify(newColumns))
-  }, { deep: true })
-
-  watch(tasks, (newTasks) => {
-    localStorage.setItem('kanban-tasks', JSON.stringify(newTasks))
-  }, { deep: true })
 
   const addTask = (task: Task) => {
     tasks.value.push(task);
@@ -96,4 +85,6 @@ export const useBoardStore = defineStore('board', () => {
     deleteTask,
     moveTask
   }
+}, {
+  persist: true
 })
